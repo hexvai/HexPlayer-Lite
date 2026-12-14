@@ -15,6 +15,7 @@ fast, simple, and made for low-end PCs.
 [![Downloads](https://img.shields.io/github/downloads/hexvai/HexPlayer-Lite/total?style=for-the-badge&color=00B578&label=Downloads)](../../releases)
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![Size](https://img.shields.io/badge/Installer-~4%20MB-FF8A00?style=for-the-badge)
+![Built with](https://img.shields.io/badge/Built%20with-Tauri%20%2B%20Rust-DEA584?style=for-the-badge&logo=tauri&logoColor=white)
 
 <br>
 
@@ -26,7 +27,7 @@ fast, simple, and made for low-end PCs.
 
 ---
 
-## ✨ Features
+## ✨ Key Features
 
 | | |
 |---|---|
@@ -45,7 +46,16 @@ fast, simple, and made for low-end PCs.
 | 🔄 **Auto-update** | Update from inside the app: Settings → Check for updates |
 | 🌙 **Extras** | Mini player, sleep timer, always-on-top, tray, deep links |
 
-## 📥 Install
+## 📥 Download
+
+| Version | File | Platform |
+|---|---|---|
+| [Latest release](../../releases/latest) | `HexPlayer_1.0.0_x64-setup.exe` | Windows 10 / 11 (64-bit) |
+
+All versions are on the [Releases](../../releases) page. Already
+installed? Update from inside the app: **Settings → Check for updates**.
+
+## 🛠️ Install
 
 1. Download **`HexPlayer_1.0.0_x64-setup.exe`** from the [latest release](../../releases/latest).
 2. Run the installer — no admin rights needed.
@@ -86,10 +96,30 @@ Stalker account to watch.
 Open **Settings → Check for updates** inside the app, or download the
 newest installer from [Releases](../../releases).
 
-## 🔗 Links
+## 📚 Documentation
 
-- 💬 **Telegram:** https://t.me/game24x
+Guides live in the [Wiki](../../wiki):
+
+- [Getting Started](../../wiki/Getting-Started)
+- [Installation Guide](../../wiki/Installation-Guide)
+- [Minimum System Requirements](../../wiki/Minimum-System-Requirements)
+- [How to Add Your First Playlist](../../wiki/How-to-Add-Your-First-Playlist)
+- [Using Single Stream Playback](../../wiki/Using-Single-Stream-Playback)
+
+## 👥 Join Our Community
+
+- 💬 **Telegram:** https://t.me/game24x — news, help and feedback
 - 🌐 **Website:** https://hexbhai.cyou/
+
+## ⚖️ License & Legal
+
+HexPlayer Lite is free to use, but not open source. It is a player
+only and includes no channels or content — you bring your own
+playlists and accounts.
+
+- 📃 [License](LICENSE.md)
+- ⚖️ [Terms of Service](TERMS_OF_SERVICE.md)
+- 📦 [Third-Party Licenses](THIRD_PARTY_LICENSES.md)
 
 ## 🐞 Support
 
