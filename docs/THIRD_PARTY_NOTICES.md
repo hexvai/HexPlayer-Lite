@@ -43,4 +43,4 @@ license.
 - SIL Open Font License 1.1: https://openfontlicense.org
 
 If you believe an attribution is missing or incorrect, please
-[open an issue](../../issues).
+[open an issue](../../../issues).

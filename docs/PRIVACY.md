@@ -49,5 +49,5 @@ user data, and everything the app stored is gone.
 
 ## Contact
 
-Questions: open an [issue](../../issues) or message us on
+Questions: open an [issue](../../../issues) or message us on
 [Telegram](https://t.me/game24x).

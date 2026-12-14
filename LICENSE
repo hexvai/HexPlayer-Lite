@@ -9,7 +9,7 @@ You may:
 
 - Download, install and use HexPlayer Lite for personal purposes.
 - Share the official, unmodified installer with others, or link to the
-  official [Releases](../../releases) page.
+  official [Releases](https://github.com/hexvai/HexPlayer-Lite/releases) page.
 
 You may not:
 
@@ -21,7 +21,7 @@ You may not:
 - Claim the App, or any part of it, as your own work.
 
 The App is provided "as is", without warranty of any kind. See
-[TERMS-OF-SERVICE.md](TERMS-OF-SERVICE.md) for the full terms.
+[Terms of Service](docs/TERMS.md) for the full terms.
 
 Open-source components included in the App remain under their own
-licenses — see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+licenses — see [Third-Party Notices](docs/THIRD_PARTY_NOTICES.md).

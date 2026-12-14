@@ -1,7 +1,7 @@
 # FAQ — HexPlayer Lite
 
 **Is HexPlayer Lite free?**
-Yes — free to download and use. See the [License](LICENSE.md).
+Yes — free to download and use. See the [License](../LICENSE).
 
 **Does it come with channels or movies?**
 No. It is a player only. You add your own M3U/JSON playlist, Xtream
@@ -23,16 +23,16 @@ then see [Support](SUPPORT.md).
 
 **Does the app track me?**
 No account, no analytics, no tracking. Your playlists and history
-stay on your computer — see the [Privacy Policy](PRIVACY-POLICY.md).
+stay on your computer — see the [Privacy Policy](PRIVACY.md).
 
 **How do I update?**
 Settings → Check for updates inside the app, or download the newest
-installer from [Releases](../../releases).
+installer from [Releases](../../../releases).
 
 **Can I watch two channels at once?**
 Yes — Multi View plays 2 channels side by side, each with its own
 audio toggle.
 
 **Where do I get help?**
-[Wiki](../../wiki), [Support](SUPPORT.md), or
+[Wiki](../../../wiki), [Support](SUPPORT.md), or
 [Telegram](https://t.me/game24x).

@@ -1,137 +1,110 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="HexPlayer Lite logo" width="140" height="140">
+<img src="assets/logo/logo.png" alt="HexPlayer Lite logo" width="128" height="128">
 
 # HexPlayer Lite
 
 **A clean, lightweight video player for Windows.**
 
-Play local files, IPTV playlists, Xtream Codes and Stalker Portal —
-fast, simple, and made for low-end PCs.
+Local files, IPTV playlists, Xtream Codes and Stalker Portal —
+in one small, fast app made for low-end PCs.
 
-<br>
-
-[![Latest release](https://img.shields.io/github/v/release/hexvai/HexPlayer-Lite?style=for-the-badge&color=1677FF&label=Latest%20release)](../../releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/hexvai/HexPlayer-Lite/total?style=for-the-badge&color=00B578&label=Downloads)](../../releases)
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-![Size](https://img.shields.io/badge/Installer-~4%20MB-FF8A00?style=for-the-badge)
-![Built with](https://img.shields.io/badge/Built%20with-Tauri%20%2B%20Rust-DEA584?style=for-the-badge&logo=tauri&logoColor=white)
-
-<br>
-
-### [⬇️ Download HexPlayer Lite](../../releases/latest)
-
-<sub>This repository contains releases only — the source code is not published here.</sub>
+[![Latest release](https://img.shields.io/github/v/release/hexvai/HexPlayer-Lite?style=flat-square&color=1677FF&label=Latest%20release)](../../releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/hexvai/HexPlayer-Lite/total?style=flat-square&color=00B578&label=Downloads)](../../releases)
+![Windows 10/11 64-bit](https://img.shields.io/badge/Windows-10%20%7C%2011%20(64--bit)-0078D6?style=flat-square)
 
 </div>
 
----
+## Download
 
-## ✨ Key Features
+> **Status:** the first public release (v1.0.0) is being prepared.
+> When it is published, the Windows installer will be available from
+> the [latest release](../../releases/latest) — this page will link
+> directly to it. Previous versions will stay on the
+> [Releases](../../releases) page, with notes in the
+> [Changelog](CHANGELOG.md).
 
-| | |
-|---|---|
-| 🎬 **Local playback** | MP4, MKV, WebM, MOV, AVI — open by dialog, drag-and-drop, or double-click |
-| 📺 **IPTV playlists** | M3U / JSON import with categories, search and favorites |
-| 🔐 **Xtream & Stalker** | Xtream Codes login and Stalker Portal (MAG) Live TV |
-| 📡 **HLS + DASH** | Smooth streaming with ClearKey / Widevine DRM support |
-| 🛡️ **Header support** | User-Agent, Referer, Origin and Cookie via the built-in proxy |
-| 🗓️ **EPG** | Program guide on channel cards and in the info panel |
-| 🪟 **Multi-view** | Watch 2 channels side by side, each with its own audio |
-| 💬 **Subtitles** | .srt / .ass / .vtt, styling, delay adjustment, sidecar auto-detect |
-| 🎧 **Audio tracks** | Switch embedded audio tracks, including dual-audio MKV |
-| ⏯️ **Resume** | Pick up right where you left off |
-| 🌗 **Day / Night themes** | Clean light theme by default, dark theme one click away |
-| 🪶 **Lightweight** | Built with Tauri (Rust + WebView2) — small installer, low RAM |
-| 🔄 **Auto-update** | Update from inside the app: Settings → Check for updates |
-| 🌙 **Extras** | Mini player, sleep timer, always-on-top, tray, deep links |
+HexPlayer Lite is free to use. It is a player only and includes no
+channels or content — you add your own playlists and accounts.
 
-## 📥 Download
+## Overview
 
-| Version | File | Platform |
-|---|---|---|
-| [Latest release](../../releases/latest) | `HexPlayer_1.0.0_x64-setup.exe` | Windows 10 / 11 (64-bit) |
+HexPlayer Lite plays the video you already have: files on your
+computer, an M3U playlist from your provider, or an Xtream/Stalker
+account. The interface stays out of the way — Home, playlist, player —
+and the app is small enough for older hardware.
 
-All versions are on the [Releases](../../releases) page. Already
-installed? Update from inside the app: **Settings → Check for updates**.
+## Features
 
-## 🛠️ Install
+**Media playback**
+- Local files: MP4, MKV, WebM, MOV, AVI — drag-and-drop, file
+  associations, resume where you left off
+- Single stream links with automatic format detection
 
-1. Download **`HexPlayer_1.0.0_x64-setup.exe`** from the [latest release](../../releases/latest).
-2. Run the installer — no admin rights needed.
-3. If Windows SmartScreen shows a warning (the installer is not code-signed yet),
-   click **More info → Run anyway**.
-4. Launch **HexPlayer** from the Start menu or desktop.
+**IPTV & playlists**
+- M3U / JSON playlists with categories, search and favorites
+- Xtream Codes and Stalker Portal (MAG) Live TV login
+- Fast channel switching, EPG program guide
 
-**Requirements:** Windows 10 or 11 (64-bit). WebView2 is already included
-with Windows — nothing else to install.
+**Streaming**
+- HLS and MPEG-DASH, including ClearKey / Widevine DRM
+- User-Agent, Referer, Origin and Cookie header support
 
-## ⌨️ Keyboard shortcuts
+**Audio & subtitles**
+- Embedded audio-track switching, including dual-audio MKV
+- Subtitles (.srt / .ass / .vtt) with styling and delay adjustment
 
-| Key | Action |
-|---|---|
-| `Space` | Play / pause |
-| `←` `→` | Seek −10s / +10s |
-| `↑` `↓` | Volume up / down |
-| `M` | Mute |
-| `F` | Fullscreen |
-| `Esc` | Back |
-| `PgUp` / `PgDn` | Previous / next channel |
-| `,` `.` | Subtitle delay −100ms / +100ms |
+**Multi-view & comfort**
+- Watch 2 channels side by side, each with its own audio
+- Day / Night themes, mini player, sleep timer, always-on-top
+- Keyboard shortcuts, in-app auto-update
+- No account, no analytics, no tracking — see the
+  [Privacy Policy](docs/PRIVACY.md)
 
-## ❓ FAQ
+## System requirements
 
-**Is it free?**
-Yes — HexPlayer Lite is free to download and use.
+Windows 10 or 11 (64-bit), 2 GB RAM, 200 MB disk space. WebView2 is
+included with Windows. Full details:
+[Installation](docs/INSTALLATION.md#system-requirements).
 
-**Why does SmartScreen warn me?**
-The installer is not code-signed yet, so Windows shows a caution for any
-new publisher. Click **More info → Run anyway** to continue.
+## Installation
 
-**Does it include any channels?**
-No. HexPlayer Lite is only a player — add your own playlist, Xtream or
-Stalker account to watch.
+1. Download the Windows installer (`.exe`) from the
+   [latest release](../../releases/latest).
+2. Run it — administrator rights are not required.
+3. If SmartScreen warns, click **More info → Run anyway** (the
+   installer is not code-signed yet).
+4. Launch **HexPlayer** from the Start menu.
 
-**How do I update?**
-Open **Settings → Check for updates** inside the app, or download the
-newest installer from [Releases](../../releases).
+Step-by-step guide and uninstall notes: [docs/INSTALLATION.md](docs/INSTALLATION.md).
+Problems: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
-## 📚 Documentation
+## Documentation
 
-Guides live in the [Wiki](../../wiki):
+- [Installation](docs/INSTALLATION.md) ·
+  [Troubleshooting](docs/TROUBLESHOOTING.md) ·
+  [FAQ](docs/FAQ.md) · [Support](docs/SUPPORT.md)
+- [Wiki](../../wiki) — getting started, adding your first playlist,
+  single stream playback
+- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
-- [Getting Started](../../wiki/Getting-Started)
-- [Installation Guide](../../wiki/Installation-Guide)
-- [Minimum System Requirements](../../wiki/Minimum-System-Requirements)
-- [How to Add Your First Playlist](../../wiki/How-to-Add-Your-First-Playlist)
-- [Using Single Stream Playback](../../wiki/Using-Single-Stream-Playback)
+## Support & community
 
-## 👥 Join Our Community
+- Telegram: https://t.me/game24x
+- Website: https://hexbhai.cyou/
+- Bugs and feature requests: [GitHub Issues](../../issues)
 
-- 💬 **Telegram:** https://t.me/game24x — news, help and feedback
-- 🌐 **Website:** https://hexbhai.cyou/
+## Legal
 
-## ⚖️ License & Legal
-
-HexPlayer Lite is free to use, but not open source. It is a player
-only and includes no channels or content — you bring your own
-playlists and accounts.
-
-- 📃 [License](LICENSE.md)
-- ⚖️ [Terms of Service](TERMS-OF-SERVICE.md)
-- 🔒 [Privacy Policy](PRIVACY-POLICY.md) — no account, no tracking
-- 📦 [Third-Party Notices](THIRD-PARTY-NOTICES.md)
-- 📝 [Changelog](CHANGELOG.md) · ❓ [FAQ](FAQ.md) · 🛟 [Support](SUPPORT.md) · 🛡️ [Security](SECURITY.md)
-
-## 🐞 Support
-
-Found a bug or have a feature request? [Open an issue](../../issues)
-or message us on [Telegram](https://t.me/game24x).
+- [License](LICENSE) — freeware, not open source
+- [Terms of Service](docs/TERMS.md)
+- [Privacy Policy](docs/PRIVACY.md)
+- [Third-Party Notices](docs/THIRD_PARTY_NOTICES.md)
+- [Security Policy](.github/SECURITY.md)
 
 ---
 
 <div align="center">
-
-Made with ❤️ by **hexvai** · © 2026 HexPlayer Lite
-
+<sub>HexPlayer Lite © 2026 hexvai · This repository contains releases
+and documentation only; the source code is not published here.</sub>
 </div>

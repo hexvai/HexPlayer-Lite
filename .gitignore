@@ -1,0 +1,15 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+
+# Local drafts and downloads (installers belong in GitHub Releases)
+*.exe
+*.msi
+*.zip
+RELEASE_NOTES_*.md

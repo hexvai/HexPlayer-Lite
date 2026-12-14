@@ -29,14 +29,14 @@ movies, playlists, subscriptions or other media content.
 ## 3. License to use the App
 
 The App is free to download and use for personal purposes. It is
-**not open source**. See [LICENSE.md](LICENSE.md) for the full terms.
+**not open source**. See [License](../LICENSE) for the full terms.
 You may not modify, reverse-engineer, decompile, sell, or redistribute
 modified copies of the App.
 
 ## 4. Third-party components
 
 The App includes open-source components, each under its own license.
-See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+See [Third-Party Notices](THIRD_PARTY_NOTICES.md).
 
 Some optional features download third-party tools (for example FFmpeg)
 from their official sources when you ask the App to. Those tools are
@@ -69,5 +69,5 @@ change means you accept the updated Terms.
 
 ## 9. Contact
 
-Questions: open an [issue](../../issues) or message us on
+Questions: open an [issue](../../../issues) or message us on
 [Telegram](https://t.me/game24x).

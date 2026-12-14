@@ -7,7 +7,7 @@
 | 1.0.x (latest) | ✅ |
 | Older | ❌ — please update |
 
-Always run the [latest release](../../releases/latest); updates are
+Always run the [latest release](https://github.com/hexvai/HexPlayer-Lite/releases/latest); updates are
 also available inside the app (Settings → Check for updates).
 
 ## Reporting a vulnerability

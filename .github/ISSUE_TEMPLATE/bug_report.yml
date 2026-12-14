@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a problem with HexPlayer Lite
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please never include playlist URLs,
+        usernames, passwords or MAC addresses.
+  - type: input
+    id: app-version
+    attributes:
+      label: HexPlayer Lite version
+      description: Found in Settings → About
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11 (64-bit)
+        - Windows 10 (64-bit)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: source-type
+    attributes:
+      label: What were you playing?
+      options:
+        - Local file
+        - M3U / JSON playlist
+        - Xtream Codes
+        - Stalker Portal
+        - Single stream link
+        - Not playback-related
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, step by step?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead? Screenshots help.
+    validations:
+      required: true
