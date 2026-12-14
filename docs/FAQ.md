@@ -35,4 +35,4 @@ audio toggle.
 
 **Where do I get help?**
 [Wiki](../../../wiki), [Support](SUPPORT.md), or
-[Telegram](https://t.me/game24x).
+[Telegram](https://t.me/hex_bhai).

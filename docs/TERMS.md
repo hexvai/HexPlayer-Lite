@@ -70,4 +70,4 @@ change means you accept the updated Terms.
 ## 9. Contact
 
 Questions: open an [issue](../../../issues) or message us on
-[Telegram](https://t.me/game24x).
+[Telegram](https://t.me/hex_bhai).

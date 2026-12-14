@@ -14,7 +14,7 @@ also available inside the app (Settings → Check for updates).
 
 Please **do not** open a public issue for security problems.
 
-Instead, contact us privately on [Telegram](https://t.me/game24x)
+Instead, contact us privately on [Telegram](https://t.me/hex_bhai)
 with:
 
 - What the issue is and how to reproduce it

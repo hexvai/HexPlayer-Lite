@@ -24,7 +24,7 @@ explain the problem the feature would solve.
 
 Corrections to the README, docs and Wiki are welcome. Open an issue
 describing the change, or propose it in the
-[Telegram community](https://t.me/game24x).
+[Telegram community](https://t.me/hex_bhai).
 
 ## Security issues
 

@@ -26,7 +26,7 @@ address in a public issue.
 
 ## 💬 Community
 
-- Telegram: https://t.me/game24x
+- Telegram: https://t.me/hex_bhai
 - Website: https://hexbhai.cyou/
 
 ## 💡 Feature requests

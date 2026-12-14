@@ -204,7 +204,7 @@ jobs:
           - Stalker Portal: Live TV only (VOD/Series planned)
 
           Full guides: https://github.com/hexvai/HexPlayer-Lite/wiki
-          Community: https://t.me/game24x
+          Community: https://t.me/hex_bhai
           EOF
 
       - name: Publish GitHub Release
