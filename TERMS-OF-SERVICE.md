@@ -36,7 +36,7 @@ modified copies of the App.
 ## 4. Third-party components
 
 The App includes open-source components, each under its own license.
-See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Some optional features download third-party tools (for example FFmpeg)
 from their official sources when you ask the App to. Those tools are

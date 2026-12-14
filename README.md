@@ -118,8 +118,10 @@ only and includes no channels or content — you bring your own
 playlists and accounts.
 
 - 📃 [License](LICENSE.md)
-- ⚖️ [Terms of Service](TERMS_OF_SERVICE.md)
-- 📦 [Third-Party Licenses](THIRD_PARTY_LICENSES.md)
+- ⚖️ [Terms of Service](TERMS-OF-SERVICE.md)
+- 🔒 [Privacy Policy](PRIVACY-POLICY.md) — no account, no tracking
+- 📦 [Third-Party Notices](THIRD-PARTY-NOTICES.md)
+- 📝 [Changelog](CHANGELOG.md) · ❓ [FAQ](FAQ.md) · 🛟 [Support](SUPPORT.md) · 🛡️ [Security](SECURITY.md)
 
 ## 🐞 Support
 

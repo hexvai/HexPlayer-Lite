@@ -21,7 +21,7 @@ You may not:
 - Claim the App, or any part of it, as your own work.
 
 The App is provided "as is", without warranty of any kind. See
-[TERMS_OF_SERVICE.md](TERMS_OF_SERVICE.md) for the full terms.
+[TERMS-OF-SERVICE.md](TERMS-OF-SERVICE.md) for the full terms.
 
 Open-source components included in the App remain under their own
-licenses — see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+licenses — see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
