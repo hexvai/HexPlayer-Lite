@@ -101,6 +101,7 @@ Problems: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 ## Legal
 
 - [License](LICENSE) — freeware, not open source
+- [Copyright Notice](COPYRIGHT.md) — no built-in streams, playlists or content
 - [Terms of Service](docs/TERMS.md)
 - [Privacy Policy](docs/PRIVACY.md)
 - [Third-Party Notices](docs/THIRD_PARTY_NOTICES.md)
