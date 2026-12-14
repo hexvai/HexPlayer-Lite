@@ -94,7 +94,7 @@ Problems: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 ## Support & community
 
-- Telegram: [https://t.me/game24x](https://t.me/hex_bhai)
+- Telegram: [(https://t.me/hex_bhai)](https://t.me/hex_bhai)
 - Website: https://hexbhai.cyou/
 - Bugs and feature requests: [GitHub Issues](../../issues)
 
