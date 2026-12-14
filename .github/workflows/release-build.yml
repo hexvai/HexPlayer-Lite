@@ -1,0 +1,224 @@
+# HexPlayer Lite — Release build (manual)
+#
+# Builds signed Windows/Linux/macOS installers from the private source
+# repository and publishes them as a GitHub Release in this public
+# repository. Manual dispatch only. Source code is checked out on the
+# runner and is never uploaded; only installer assets are published.
+
+name: Release build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build (must match the source tag, e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+            bundles: nsis
+            rustflags: "-C target-cpu=x86-64-v2"
+            artifact: |
+              src-tauri/target/release/bundle/nsis/*.exe
+              src-tauri/target/release/bundle/nsis/*.exe.sig
+          - os: ubuntu-22.04
+            name: linux
+            bundles: appimage,deb
+            rustflags: "-C target-cpu=x86-64-v2"
+            artifact: |
+              src-tauri/target/release/bundle/appimage/*.AppImage
+              src-tauri/target/release/bundle/appimage/*.AppImage.sig
+              src-tauri/target/release/bundle/deb/*.deb
+          - os: macos-latest
+            name: macos
+            bundles: app,dmg
+            rustflags: ""
+            artifact: |
+              src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+              src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz
+              src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz.sig
+    runs-on: ${{ matrix.os }}
+    env:
+      RUSTFLAGS: ${{ matrix.rustflags }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          repository: hexvai/Hex-Player-Lite
+          ref: v${{ inputs.version }}
+          token: ${{ secrets.SOURCE_REPO_TOKEN }}
+
+      - name: Install Linux dependencies
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev \
+            librsvg2-dev patchelf libgtk-3-dev libsoup-3.0-dev \
+            libjavascriptcoregtk-4.1-dev
+
+      - name: Install Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          shared-key: hexplayer-${{ matrix.name }}
+          cache-on-failure: true
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build + sign (Windows/Linux)
+        if: matrix.name != 'macos'
+        shell: bash
+        run: npm run tauri build -- --bundles ${{ matrix.bundles }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+
+      - name: Build + sign (macOS universal)
+        if: matrix.name == 'macos'
+        shell: bash
+        run: npm run tauri build -- --target universal-apple-darwin --bundles ${{ matrix.bundles }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+
+      - name: Upload platform assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: hexplayer-${{ matrix.name }}
+          path: ${{ matrix.artifact }}
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all platform assets
+        uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+
+      - name: Build updater.json, checksums and release notes
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          cd assets
+          ls -la
+          TAG="v${VERSION}"
+          PUB_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          python3 - "$VERSION" "$TAG" "$PUB_DATE" <<'PYEOF'
+          import glob, json, os, sys
+          version, tag, pub_date = sys.argv[1:4]
+          base = f"https://github.com/hexvai/HexPlayer-Lite/releases/download/{tag}"
+          def one(pattern):
+              hits = sorted(glob.glob(pattern))
+              assert len(hits) == 1, (pattern, hits)
+              return hits[0]
+          exe = one("*.exe"); appimage = one("*.AppImage"); mac = one("*.app.tar.gz")
+          def entry(asset):
+              return {"signature": open(asset + ".sig").read().strip(),
+                      "url": f"{base}/{os.path.basename(asset)}"}
+          data = {
+              "version": version,
+              "notes": f"HexPlayer Lite {version}",
+              "pub_date": pub_date,
+              "platforms": {
+                  "windows-x86_64": entry(exe),
+                  "linux-x86_64": entry(appimage),
+                  "darwin-aarch64": entry(mac),
+                  "darwin-x86_64": entry(mac),
+              },
+          }
+          with open("updater.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2); f.write("\n")
+          print("updater.json written for", version)
+          PYEOF
+          sha256sum *.exe *.AppImage *.deb *.dmg > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          cat > ../release-notes.md <<EOF
+          # HexPlayer Lite v${VERSION}
+
+          First public release — now for **Windows, Linux and macOS**.
+
+          ## Download
+
+          | Platform | File |
+          |---|---|
+          | Windows 10/11 (64-bit) | \`HexPlayer_${VERSION}_x64-setup.exe\` |
+          | Linux (64-bit) | \`HexPlayer_${VERSION}_amd64.AppImage\` or \`.deb\` |
+          | macOS 11+ (Intel + Apple Silicon) | \`HexPlayer_${VERSION}_universal.dmg\` |
+
+          Verify downloads with \`SHA256SUMS.txt\`. Updates are also
+          available inside the app (Settings → Check for updates).
+
+          ## Install notes
+
+          - **Windows:** if SmartScreen warns, click **More info → Run anyway**
+            (the installer is not code-signed yet).
+          - **Linux:** make the AppImage executable (\`chmod +x\`) or install
+            the .deb. For the FFmpeg compatibility feature, install FFmpeg
+            from your package manager (\`sudo apt install ffmpeg\`).
+          - **macOS:** the app is **not notarized** yet (no Apple Developer
+            certificate), so Gatekeeper will warn on first launch.
+            Right-click the app → **Open** → **Open** to allow it.
+            For FFmpeg compatibility: \`brew install ffmpeg\`.
+
+          ## Highlights
+
+          - Local files, M3U/JSON playlists, Xtream Codes, Stalker Portal (MAG)
+          - HLS + MPEG-DASH with ClearKey / Widevine DRM, header support
+          - Live TV: categories, favorites, EPG, fast channel switching
+          - 2-view multi-view with per-view audio
+          - Subtitles, audio tracks, resume, Day/Night themes, mini player,
+            sleep timer, keyboard shortcuts
+          - No account, no analytics, no tracking
+
+          ## Known limits
+
+          - Raw \`.ts\` streams with AC-3-only audio do not play yet
+          - Stalker Portal: Live TV only (VOD/Series planned)
+
+          Full guides: https://github.com/hexvai/HexPlayer-Lite/wiki
+          Community: https://t.me/game24x
+          EOF
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          TAG="v${VERSION}"
+          cd assets
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber *
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "HexPlayer Lite $TAG" --notes-file ../release-notes.md
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "HexPlayer Lite $TAG" --notes-file ../release-notes.md \
+              *
+          fi
