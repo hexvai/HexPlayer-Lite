@@ -4,25 +4,29 @@
 
 # HexPlayer Lite
 
-**A clean, lightweight video player for Windows.**
+**A clean, lightweight video player for Windows, Linux and macOS.**
 
 Local files, IPTV playlists, Xtream Codes and Stalker Portal —
 in one small, fast app made for low-end PCs.
 
 [![Latest release](https://img.shields.io/github/v/release/hexvai/HexPlayer-Lite?style=flat-square&color=1677FF&label=Latest%20release)](../../releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/hexvai/HexPlayer-Lite/total?style=flat-square&color=00B578&label=Downloads)](../../releases)
-![Windows 10/11 64-bit](https://img.shields.io/badge/Windows-10%20%7C%2011%20(64--bit)-0078D6?style=flat-square)
+![Windows Linux macOS](https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20macOS-0078D6?style=flat-square)
 
 </div>
 
 ## Download
 
-> **Status:** the first public release (v1.0.0) is being prepared.
-> When it is published, the Windows installer will be available from
-> the [latest release](../../releases/latest) — this page will link
-> directly to it. Previous versions will stay on the
-> [Releases](../../releases) page, with notes in the
-> [Changelog](CHANGELOG.md).
+**Latest stable: v1.0.0** (14 December 2026)
+
+| Platform | Download |
+|---|---|
+| Windows 10/11 (64-bit) | [HexPlayer_1.0.0_x64-setup.exe](../../releases/download/v1.0.0/HexPlayer_1.0.0_x64-setup.exe) |
+| Linux (64-bit) | [AppImage](../../releases/download/v1.0.0/HexPlayer_1.0.0_amd64.AppImage) · [.deb](../../releases/download/v1.0.0/HexPlayer_1.0.0_amd64.deb) |
+| macOS 11+ (Intel + Apple Silicon) | [HexPlayer_1.0.0_universal.dmg](../../releases/download/v1.0.0/HexPlayer_1.0.0_universal.dmg) |
+
+Release notes, SHA-256 checksums and previous versions:
+[Releases](../../releases) · [Changelog](CHANGELOG.md)
 
 HexPlayer Lite is free to use. It is a player only and includes no
 channels or content — you add your own playlists and accounts.
@@ -63,18 +67,18 @@ and the app is small enough for older hardware.
 
 ## System requirements
 
-Windows 10 or 11 (64-bit), 2 GB RAM, 200 MB disk space. WebView2 is
-included with Windows. Full details:
+Windows 10/11 (64-bit), a modern 64-bit Linux, or macOS 11+;
+2 GB RAM, 200 MB disk space. Full details:
 [Installation](docs/INSTALLATION.md#system-requirements).
 
 ## Installation
 
-1. Download the Windows installer (`.exe`) from the
-   [latest release](../../releases/latest).
-2. Run it — administrator rights are not required.
-3. If SmartScreen warns, click **More info → Run anyway** (the
-   installer is not code-signed yet).
-4. Launch **HexPlayer** from the Start menu.
+1. Download your platform's installer from the table above.
+2. **Windows:** run the setup — administrator rights are not required.
+   If SmartScreen warns, click **More info → Run anyway**.
+3. **Linux:** make the AppImage executable (`chmod +x`) or install the .deb.
+4. **macOS:** open the DMG and drag HexPlayer to Applications. The app
+   is not notarized yet, so on first launch right-click → **Open**. 
 
 Step-by-step guide and uninstall notes: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 Problems: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
